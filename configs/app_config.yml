@@ -1,0 +1,25 @@
+server:
+  host: 0.0.0.0
+  port: 8000
+
+llm:
+  provider: "groq"    # or "ollama"
+  groq_api_key_env: "GROQ_API_KEY"
+  ollama_host: "http://localhost:11434"
+
+execution:
+  demo_headed: true
+  default_site: "amazon"
+
+sites:
+  config_dir: "./configs/sites"
+
+logging:
+  level: "INFO"
+  format: "json"
+  file: "logs/app.log"
+
+playwright:
+  timeout: 30000
+  retries: 3
+  headless: false

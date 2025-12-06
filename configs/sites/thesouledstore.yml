@@ -1,0 +1,10 @@
+site_name: thesouledstore
+base_url: "https://www.thesouledstore.com"
+selectors:
+  search_box: "input[type='text'][name='search']"
+  product_card: "div.catalog-product, div.product-card"
+  product_title: ".pName, .product-name, h2"
+  product_price: ".ourPrice, .price, .selling-price"
+  product_rating: ".rating, .star-rating"
+  next_page: "a[rel='next'], a.next"
+  add_to_cart: "button.add-to-cart, button[data-action='add-to-cart']"

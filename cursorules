@@ -1,0 +1,85 @@
+RULES: Browsing AI Agent — Team Rules & Coding Standards
+============================================================
+
+1. PROJECT LAYOUT
+   - Follow the canonical layout: src/, tests/, configs/, docker/, docs/.
+   - Keep one class per file unless small helper classes are tightly coupled.
+
+2. PYTHON STANDARDS
+   - Use Python 3.10+.
+   - Enforce formatting with: black; lint with ruff/flake8; import order with isort.
+   - Type-check with mypy; aim for no 'Any' in core modules.
+
+3. DEPENDENCY MANAGEMENT
+   - Use poetry or pip-tools. Commit lockfile (poetry.lock or requirements.txt).
+   - Pin versions for production dependencies.
+
+4. STYLE & STRUCTURE
+   - Max function length: ~50 lines; prefer smaller functions.
+   - Single responsibility for classes. Methods should be cohesive.
+   - Use dataclasses for domain models.
+   - Use explicit return types and parameter types for public functions.
+
+5. ASYNC & IO
+   - Prefer async for I/O-bound code (LLM calls, Playwright, DB access).
+   - Do not mix sync/async at top levels; provide sync wrappers if necessary.
+
+6. ERROR HANDLING
+   - Wrap external calls in retry logic with exponential backoff.
+   - Use explicit exceptions types (e.g., PlaywrightExecutionError, LLMSchemaError).
+   - Log context (task_id, user_id, plan_id) with every error.
+
+7. LOGGING & OBSERVABILITY
+   - Use structured logs (JSON) including trace_id.
+   - Log at appropriate levels: DEBUG for internals, INFO for high-level flows, WARN/ERROR for issues.
+   - Instrument timings: LLM latency, action latency, task duration.
+
+8. TESTING
+   - Unit tests with pytest for core logic.
+   - Integration tests for orchestrator using mocked LLM and Playwright where possible.
+   - Keep tests fast (<= 2 min total ideally).
+   - CI must run tests + lint + mypy on PRs.
+
+9. LLM & PROMPT RULES
+   - All prompts must ask for strict, machine-parseable JSON output for plans.
+   - Validate LLM output against JSON schema before executing.
+   - Implement a "dry-run" option to show plan to the user before execution.
+
+10. PLAYWRIGHT EXECUTION
+    - Use a PlaywrightRunner abstraction (open/search/click/extract/screenshot).
+    - Reuse browser instances; limit concurrent browsers to N (configurable).
+    - Execute actions idempotently and verify results after each step.
+
+11. CONFIGURATION & SECRETS
+    - No secrets in repo. Use env vars, reference in .env.example.
+    - Site-specific selectors/configs belong under /configs/sites/*.yml
+
+12. SECURITY RULES
+    - Do not perform checkout/complete payment flows automatically.
+    - Escalate for any actions that might access personal data.
+    - Restrict API access with tokens and rate limits.
+
+13. DOCUMENTATION
+    - Each module must have a module docstring.
+    - README includes local dev steps, env vars, and how to run tests.
+    - Keep a CHANGELOG for major changes.
+
+14. PR & CODE REVIEW
+    - Small PRs; provide description, runbook, and tests.
+    - Review checklist: functionality, tests, lint, types, security.
+
+15. DEPLOYMENT / DOCKER
+    - Provide Dockerfile for backend; avoid dev dependencies in production image.
+    - Include docker-compose for local dev with DB + mock services.
+
+16. TROUBLESHOOTING CHECKLIST
+    - If LLM generates invalid JSON: log query + response; retry with altered prompt; fallback to a safe rule.
+    - If Playwright fails to find selector: try alt_selectors from configs; screenshot page; save for annotation.
+    - If task times out: collect trace_id log and relevant screenshots, then fail safe and notify user.
+
+17. OPTIMIZATION
+    - Cache LLM parse results for identical inputs for TTL.
+    - Reuse browser contexts where possible.
+    - Batch similar small LLM calls where possible.
+
+END OF CURSORULES

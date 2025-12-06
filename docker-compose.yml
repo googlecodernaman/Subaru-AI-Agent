@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  browsing-ai-agent:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - OLLAMA_HOST=http://ollama:11434
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - LOG_LEVEL=INFO
+      - DATABASE_URL=sqlite:///./data/subaru_ai.db
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./configs:/app/configs
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    networks:
+      - browsing-ai-network
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    restart: unless-stopped
+    networks:
+      - browsing-ai-network
+
+  streamlit-ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://browsing-ai-agent:8000/api
+    depends_on:
+      - browsing-ai-agent
+    restart: unless-stopped
+    networks:
+      - browsing-ai-network
+
+volumes:
+  ollama_data:
+
+networks:
+  browsing-ai-network:
+    driver: bridge

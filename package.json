@@ -1,0 +1,17 @@
+{
+  "name": "subaru.ai",
+  "version": "1.0.0",
+  "description": "An intelligent web automation system for product discovery and data extraction.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.3.3"
+  }
+}

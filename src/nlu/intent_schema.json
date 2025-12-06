@@ -1,0 +1,33 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "Action to perform"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector or XPath for the element to interact with"
+      },
+      "text": {
+        "type": "string",
+        "description": "Text to type or search for"
+      },
+      "url": {
+        "type": "string",
+        "description": "URL to navigate to"
+      },
+      "meta": {
+        "type": "object",
+        "description": "Additional metadata for the action",
+        "additionalProperties": true
+      }
+    },
+    "required": ["action"],
+    "additionalProperties": true
+  },
+  "minItems": 1,
+  "maxItems": 20
+}

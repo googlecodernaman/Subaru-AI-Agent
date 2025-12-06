@@ -1,0 +1,10 @@
+site_name: bewakoof.com
+base_url: "https://www.bewakoof.com"
+selectors:
+  search_box: "input[type='text'][name='searchString']"
+  product_card: "div.productCardDetail, div.productCard, li.product-grid-item"
+  product_title: ".productCardDetail h3, .productCardDetail h2, h2, h3"
+  product_price: ".discountedPriceText, .final-price, .price"
+  product_rating: ".ratingWrapper, .rating, .star-rating"
+  next_page: "a[rel='next'], a.next"
+  add_to_cart: "button.add-to-cart, button[id*='add']"

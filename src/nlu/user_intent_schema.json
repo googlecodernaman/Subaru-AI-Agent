@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UserIntentSchema",
+  "description": "Schema for validating LLM-parsed user intents",
+  "type": "object",
+  "properties": {
+    "product": {
+      "type": "object",
+      "description": "Product information extracted from user query",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Specific product type (e.g., 'gaming laptop', 'hoodie')",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": ["electronics", "fashion", "groceries", "books", "home", "sports", "anime_merchandise", "general"],
+          "description": "Product category"
+        },
+        "search_keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "maxItems": 6,
+          "description": "Optimized search keywords"
+        },
+        "brand_preferences": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Preferred brands if any"
+        },
+        "model_requirements": {
+          "type": ["string", "null"],
+          "description": "Specific model if mentioned"
+        },
+        "exact_specs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Exact specifications that must match (e.g., 'RTX 4060', 'i7')"
+        }
+      },
+      "required": ["type", "category"]
+    },
+    "requirements": {
+      "type": "object",
+      "description": "User requirements and constraints",
+      "properties": {
+        "must_have": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Non-negotiable features/specs"
+        },
+        "must_have_keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Keywords that must appear in product title"
+        },
+        "nice_to_have": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional desired features"
+        },
+        "avoid": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Things to exclude"
+        },
+        "reject_if_missing": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Keywords that must be present to accept product"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "description": "Budget constraints",
+      "properties": {
+        "max": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Maximum budget"
+        },
+        "min": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Minimum budget (for quality assurance)"
+        },
+        "optimal_range": {
+          "type": ["array", "null"],
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[min, max] of optimal price range"
+        },
+        "strategy": {
+          "type": "string",
+          "enum": ["value_seeking", "budget_conscious", "premium", "flexible", "specific_range"],
+          "description": "Budget strategy"
+        },
+        "min_acceptable": {
+          "type": ["number", "null"],
+          "description": "Minimum acceptable price (products below may be inferior)"
+        }
+      }
+    },
+    "action_intent": {
+      "type": "object",
+      "description": "What action the user wants to take",
+      "properties": {
+        "primary_action": {
+          "type": "string",
+          "enum": ["search", "compare", "buy", "wishlist"],
+          "description": "Primary action to perform"
+        },
+        "add_to_cart": {
+          "type": "boolean",
+          "default": false
+        },
+        "add_to_wishlist": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": ["primary_action"]
+    },
+    "priorities": {
+      "type": "object",
+      "description": "User priorities for product selection",
+      "properties": {
+        "ranking": {
+          "type": "array",
+          "items": { 
+            "type": "string",
+            "enum": ["features", "quality", "price", "reviews", "brand", "availability"]
+          },
+          "description": "Priority ranking of factors"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": { "type": "number" },
+          "description": "Weights for each priority factor"
+        },
+        "sort_by": {
+          "type": ["string", "null"],
+          "enum": ["rating", "price_low_high", "price_high_low", "newest", "popularity", "relevance", null],
+          "description": "Explicit sort preference"
+        }
+      }
+    },
+    "best_sites": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Recommended sites for this product"
+    },
+    "explicit_site_requested": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether user explicitly mentioned a site"
+    }
+  },
+  "required": ["product", "action_intent", "best_sites"]
+}

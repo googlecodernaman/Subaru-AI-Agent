@@ -1,0 +1,64 @@
+site_name: flipkart
+base_url: "https://www.flipkart.com"
+selectors:
+  search_box: "input[title='Search for products, brands and more']"
+  search_button: "button[type='submit']"
+  product_card: "div[data-id]"
+  product_title: "a[title]"
+  product_price: "._30jeq3"
+  product_rating: "._3LWZlK"
+  product_image: "img[alt]"
+  add_to_cart: "._2KpZ6l._2U9uOA._3v1-ww"
+  next_page: "a[rel='next']"
+  sort_dropdown: "._1YAKP4"
+  filter_price: "._3uDYxP"
+  product_link: "a[title]"
+  availability: "._9u7i1"
+  reviews_count: "._2_R_DZ"
+  product_specs: "._1rcHF2"
+  breadcrumb: "._2MlkI1"
+  cart_count: "._3dGepi"
+  sign_in: "._1_3w1N"
+  account_menu: "._1_3w1N"
+  wishlist: "._3SkBxJ"
+  orders: "._3SkBxJ"
+  prime: "._3SkBxJ"
+  deals: "._3SkBxJ"
+  customer_service: "._3SkBxJ"
+  registry: "._3SkBxJ"
+  gift_cards: "._3SkBxJ"
+  sell: "._3SkBxJ"
+  mobile_app: "._3SkBxJ"
+  language_selector: "._3SkBxJ"
+  country_selector: "._3SkBxJ"
+  currency_selector: "._3SkBxJ"
+  help: "._3SkBxJ"
+  returns: "._3SkBxJ"
+  lists: "._3SkBxJ"
+  browse: "._3SkBxJ"
+  departments: "._3SkBxJ"
+  new_releases: "._3SkBxJ"
+  best_sellers: "._3SkBxJ"
+  today_deals: "._3SkBxJ"
+
+wait_selectors:
+  - "div[data-id]"
+  - "._30jeq3"
+  - "._3LWZlK"
+
+anti_bot_measures:
+  - "captcha"
+  - "verification"
+  - "rate_limit"
+
+rate_limits:
+  requests_per_minute: 30
+  delay_between_requests: 2000
+
+custom_headers:
+  User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+  Accept-Language: "en-US,en;q=0.5"
+  Accept-Encoding: "gzip, deflate"
+  Connection: "keep-alive"
+  Upgrade-Insecure-Requests: "1"
